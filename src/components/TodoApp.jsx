@@ -35,10 +35,18 @@ const TodoApp = () => {
   const pendingTodo = todos.filter((todo) => todo.isCompleted === false).length;
 
   function addTodo() {
-    if (task.trim() === "") return;
+    const trimedTask = task.trim()
 
-    setTodos([...todos, { text: task, isCompleted: false, },]);
-    setTask("");
+    if(!trimedTask) return
+
+     const validTask = /^[a-zA-Z][a-zA-Z0-9\s.,!?'-]*$/;
+
+     if(!validTask.test(trimedTask)){
+      alert("Please enter a valid todo taks...")
+      return
+     }
+     setTodos([...todos, {text : trimedTask, isCompleted: false}])
+     setTask("")
   }
 
   function editTodo(idx) {
@@ -47,13 +55,22 @@ const TodoApp = () => {
   }
 
   function updatedTodo() {
-    if (task.trim() === "") return;
+    const trimmedTask = task.trim()
 
-    const updatedTodos = [...todos];
-    updatedTodos[editIndex] = { ...updatedTodos[editIndex], text: task, };
-    setTodos(updatedTodos);
-    setTask("");
-    setEditIndex(null);
+    if(!trimmedTask) return
+
+    const validTask = /^[a-zA-Z][a-zA-Z0-9\s.,!?'-]*$/;
+
+    if(!validTask.test(trimmedTask)){
+      alert("Please enter a valid todo task...")
+      return
+    }
+    const updatedTodos = [...todos]
+    
+    updatedTodos[editIndex] = {...updatedTodos[editIndex], text:trimmedTask}
+    setTodos(updatedTodos)
+    setTask("")
+    setEditIndex(null)
   }
 
   function deleteTodo(idx) {
@@ -83,7 +100,7 @@ const TodoApp = () => {
 
   return (
     <div className={`min-h-screen p-6 transition-colors duration-300 
-      ${theme === "light"
+      ${theme === "light" 
         ? "bg-gray-100 text-gray-950"
         : "bg-gray-950 text-white"}`}>
       <div className="flex flex-col sm:flex-row items-center justify-between gap-4 mb-9">
